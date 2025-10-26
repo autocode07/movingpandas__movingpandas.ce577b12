@@ -1,0 +1,27 @@
+name: movingpandas
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - black
+  - cartopy
+  - codecov
+  - colorcet
+  - cython
+  - hvplot=0.8.3
+  - flake8
+  - geopandas
+  - geoviews
+  - geopy
+  - matplotlib
+  - numpy
+  - pandas
+  - panel
+  - pre-commit
+  - pytest
+  - pytest-cov
+  - rasterio
+  - scikit-learn
+  - seaborn
+  - shapely
+  - stonesoup
