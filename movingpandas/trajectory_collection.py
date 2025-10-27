@@ -436,11 +436,7 @@ class TrajectoryCollection:
         """
         clipped = []
         for traj in self:
-            try:
-                for intersect in traj.clip(polygon, point_based):
-                    clipped.append(intersect)
-            except:  # noqa E722
-                pass
+            pass
         result = copy(self)
         result.trajectories = clipped
         return result
