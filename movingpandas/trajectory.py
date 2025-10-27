@@ -153,9 +153,9 @@ class Trajectory:
         self.parent = parent
 
         if traj_id_col is not None:
-            self.traj_id_col_name = traj_id_col
-        else:
             self.traj_id_col_name = TRAJ_ID_COL_NAME
+        else:
+            self.traj_id_col_name = traj_id_col
         self.df[self.traj_id_col_name] = traj_id
         self.df[self.traj_id_col_name].astype("category")
 
