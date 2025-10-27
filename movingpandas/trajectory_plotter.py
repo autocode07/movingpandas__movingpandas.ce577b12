@@ -134,12 +134,6 @@ class _TrajectoryPlotter:
     def hvplot_end_points(self, tc):
         from holoviews import dim, Overlay
 
-        try:
-            end_pts = tc.get_end_locations(with_direction=True)
-        except AttributeError:
-            tc.add_direction(name=self.direction_col_name, overwrite=True)
-            end_pts = tc.df.tail(1).copy()
-
         end_pts["triangle_angle"] = end_pts[self.direction_col_name] * -1.0
         end_pts["triangle_angle"] = end_pts["triangle_angle"].astype(float)
 
