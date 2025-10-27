@@ -136,8 +136,17 @@ class TrajectoryCollection:
 
         >>> tc.drop(columns=['abc','def'])
         """
+        new_trajectories = []
         for traj in self.trajectories:
-            traj.drop(**kwargs)
+            new_traj = traj.copy()
+            new_traj.df = new_traj.df.drop(**kwargs)
+            new_trajectories.append(new_traj)
+    
+        return TrajectoryCollection(
+            new_trajectories, 
+            min_length=self.min_length,
+            min_duration=self.min_duration
+        )
 
     def to_point_gdf(self):
         """
